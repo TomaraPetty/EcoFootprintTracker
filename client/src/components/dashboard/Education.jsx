@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import Moment from 'react-moment';
+import { formatYMD } from '../../utils/formatDate';
 import { connect } from 'react-redux';
 import { deleteEducation } from '../../actions/profile';
 
@@ -10,11 +10,11 @@ const Education = ({ education, deleteEducation }) => {
       <td>{edu.school}</td>
       <td className='hide-sm'>{edu.degree}</td>
       <td>
-        <Moment format='YYYY/MM/DD'>{edu.from}</Moment> -{' '}
+        {formatYMD(edu.from)} -{' '}
         {edu.to === null ? (
           ' Now'
         ) : (
-          <Moment format='YYYY/MM/DD'>{edu.to}</Moment>
+          formatYMD(edu.to)
         )}
       </td>
       <td>

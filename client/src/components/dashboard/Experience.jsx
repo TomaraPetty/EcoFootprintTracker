@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import Moment from 'react-moment';
+import { formatYMD } from '../../utils/formatDate';
 import { connect } from 'react-redux';
 import { deleteExperience } from '../../actions/profile';
 
@@ -10,11 +10,11 @@ const Experience = ({ experience, deleteExperience }) => {
       <td>{exp.company}</td>
       <td className='hide-sm'>{exp.title}</td>
       <td>
-        <Moment format='YYYY/MM/DD'>{exp.from}</Moment> -{' '}
+        {formatYMD(exp.from)} -{' '}
         {exp.to === null ? (
           ' Now'
         ) : (
-          <Moment format='YYYY/MM/DD'>{exp.to}</Moment>
+          formatYMD(exp.to)
         )}
       </td>
       <td>
